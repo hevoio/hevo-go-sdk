@@ -8,6 +8,13 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- Transformations: projects, environments, variables, jobs (with enable, disable and run now),
+  runs (rerun, cancel, commands, logs and artifacts), Git accounts and Git Clone SSH keys.
+
+## [0.1.0] - 2026-11-05
+
+### Added
+
 - Client for Hevo's API v2: Pipelines, Pipeline objects, jobs, Destinations and connectors, one
   builder per operation.
 - Region or base URL, Basic auth, User-Agent and a cap on concurrent calls (default 4).
