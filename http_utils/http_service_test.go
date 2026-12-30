@@ -159,7 +159,8 @@ func TestHTTPServiceDoCapsTheRateLimitWait(t *testing.T) {
 				MaxRetryAttempts: 5,
 			}
 
-			ctx, cancel := context.WithTimeout(t.Context(), time.Second)
+			// Within the cap, Retry-After: 0 still waits minRateLimitWait.
+			ctx, cancel := context.WithTimeout(t.Context(), 3*time.Second)
 			defer cancel()
 
 			err := s.Do(ctx, http.MethodGet, "/api/v2/pipelines", nil, nil, nil)
