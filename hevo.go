@@ -4,6 +4,7 @@ import (
 	httputils "github.com/hevoio/hevo-go-sdk/http_utils"
 	pipelineobjects "github.com/hevoio/hevo-go-sdk/pipeline_objects"
 	"github.com/hevoio/hevo-go-sdk/pipelines"
+	transformationjobs "github.com/hevoio/hevo-go-sdk/transformation_jobs"
 )
 
 // NewSource starts the Source of a new Pipeline, for CreatePipeline.
@@ -36,6 +37,11 @@ func NewObjectSelection() *pipelineobjects.ObjectSelection {
 	return &pipelineobjects.ObjectSelection{}
 }
 
+// NewTransformationSchedule starts the schedule of a SCHEDULED Transformation job.
+func NewTransformationSchedule() *transformationjobs.Schedule {
+	return &transformationjobs.Schedule{}
+}
+
 // Debug turns on printing every request and response to stderr.
 func Debug(enable bool) {
 	httputils.Debug(enable)
@@ -49,7 +55,9 @@ func DebugAuth(enable bool) {
 // IsNotFound reports whether err is a 404, for example a resource deleted outside the caller.
 func IsNotFound(err error) bool { return httputils.IsNotFound(err) }
 
-// IsConflict reports whether err is a 409: the Pipeline is mid-transition or has an edit open.
+// IsConflict reports whether err is a 409: the Pipeline or Transformation job is mid-transition or
+// has an edit or run in progress, a Destination still has Pipelines, or a Transformation variable
+// key already exists.
 func IsConflict(err error) bool { return httputils.IsConflict(err) }
 
 // IsRateLimited reports whether err is a 429 that outlasted the client's retries.

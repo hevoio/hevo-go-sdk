@@ -157,7 +157,14 @@ func TestRateLimitWait(t *testing.T) {
 			expected:   3 * time.Second,
 			expectedOK: true,
 		},
-		{name: "past http date", header: http.Header{headerRetryAfter: {"Mon, 02 Jan 2006 15:04:05 GMT"}}, expectedOK: true},
+		{name: "retry-after zero", header: http.Header{headerRetryAfter: {"0"}}, expected: time.Second, expectedOK: true},
+		{name: "reset zero", header: http.Header{"X-Ratelimit-Reset": {"0"}}, expected: time.Second, expectedOK: true},
+		{
+			name:       "past http date",
+			header:     http.Header{headerRetryAfter: {"Mon, 02 Jan 2006 15:04:05 GMT"}},
+			expected:   time.Second,
+			expectedOK: true,
+		},
 		{name: "no headers", header: http.Header{}},
 		{name: "unparseable", header: http.Header{headerRetryAfter: {"soon"}}},
 	}

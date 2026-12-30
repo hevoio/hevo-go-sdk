@@ -20,15 +20,20 @@ import (
 	"time"
 
 	"github.com/hevoio/hevo-go-sdk/destinations"
+	"github.com/hevoio/hevo-go-sdk/git"
 	httputils "github.com/hevoio/hevo-go-sdk/http_utils"
 	"github.com/hevoio/hevo-go-sdk/jobs"
 	"github.com/hevoio/hevo-go-sdk/metadata"
 	pipelineobjects "github.com/hevoio/hevo-go-sdk/pipeline_objects"
 	"github.com/hevoio/hevo-go-sdk/pipelines"
+	transformationenvironments "github.com/hevoio/hevo-go-sdk/transformation_environments"
+	transformationjobs "github.com/hevoio/hevo-go-sdk/transformation_jobs"
+	transformationprojects "github.com/hevoio/hevo-go-sdk/transformation_projects"
+	transformationruns "github.com/hevoio/hevo-go-sdk/transformation_runs"
 )
 
 // Version is the SDK's version. Update it on each release.
-const Version = "0.1.0"
+const Version = "0.2.0"
 
 // DefaultUserAgent identifies the SDK in every request.
 const DefaultUserAgent = "hevo-go/" + Version
@@ -300,4 +305,174 @@ func (c *Client) ListDestinationConnectors() *metadata.ListDestinationConnectors
 // GetDestinationConnector builds a call; see metadata.GetDestinationConnectorService.
 func (c *Client) GetDestinationConnector() *metadata.GetDestinationConnectorService {
 	return &metadata.GetDestinationConnectorService{HTTPService: c.HTTPService()}
+}
+
+// ListTransformationProjects builds a call; see transformationprojects.ListTransformationProjectsService.
+func (c *Client) ListTransformationProjects() *transformationprojects.ListTransformationProjectsService {
+	return &transformationprojects.ListTransformationProjectsService{HTTPService: c.HTTPService()}
+}
+
+// CreateTransformationProject builds a call; see transformationprojects.CreateTransformationProjectService.
+func (c *Client) CreateTransformationProject() *transformationprojects.CreateTransformationProjectService {
+	return &transformationprojects.CreateTransformationProjectService{HTTPService: c.HTTPService()}
+}
+
+// GetTransformationProject builds a call; see transformationprojects.GetTransformationProjectService.
+func (c *Client) GetTransformationProject() *transformationprojects.GetTransformationProjectService {
+	return &transformationprojects.GetTransformationProjectService{HTTPService: c.HTTPService()}
+}
+
+// UpdateTransformationProject builds a call; see transformationprojects.UpdateTransformationProjectService.
+func (c *Client) UpdateTransformationProject() *transformationprojects.UpdateTransformationProjectService {
+	return &transformationprojects.UpdateTransformationProjectService{HTTPService: c.HTTPService()}
+}
+
+// DeleteTransformationProject builds a call; see transformationprojects.DeleteTransformationProjectService.
+func (c *Client) DeleteTransformationProject() *transformationprojects.DeleteTransformationProjectService {
+	return &transformationprojects.DeleteTransformationProjectService{HTTPService: c.HTTPService()}
+}
+
+// ListTransformationEnvironments builds a call; see transformationenvironments.ListTransformationEnvironmentsService.
+func (c *Client) ListTransformationEnvironments() *transformationenvironments.ListTransformationEnvironmentsService {
+	return &transformationenvironments.ListTransformationEnvironmentsService{HTTPService: c.HTTPService()}
+}
+
+// CreateTransformationEnvironment builds a call; see transformationenvironments.CreateTransformationEnvironmentService.
+func (c *Client) CreateTransformationEnvironment() *transformationenvironments.CreateTransformationEnvironmentService {
+	return &transformationenvironments.CreateTransformationEnvironmentService{HTTPService: c.HTTPService()}
+}
+
+// GetTransformationEnvironment builds a call; see transformationenvironments.GetTransformationEnvironmentService.
+func (c *Client) GetTransformationEnvironment() *transformationenvironments.GetTransformationEnvironmentService {
+	return &transformationenvironments.GetTransformationEnvironmentService{HTTPService: c.HTTPService()}
+}
+
+// UpdateTransformationEnvironment builds a call; see transformationenvironments.UpdateTransformationEnvironmentService.
+func (c *Client) UpdateTransformationEnvironment() *transformationenvironments.UpdateTransformationEnvironmentService {
+	return &transformationenvironments.UpdateTransformationEnvironmentService{HTTPService: c.HTTPService()}
+}
+
+// DeleteTransformationEnvironment builds a call; see transformationenvironments.DeleteTransformationEnvironmentService.
+func (c *Client) DeleteTransformationEnvironment() *transformationenvironments.DeleteTransformationEnvironmentService {
+	return &transformationenvironments.DeleteTransformationEnvironmentService{HTTPService: c.HTTPService()}
+}
+
+// GetTransformationVariables builds a call; see transformationenvironments.GetTransformationVariablesService.
+func (c *Client) GetTransformationVariables() *transformationenvironments.GetTransformationVariablesService {
+	return &transformationenvironments.GetTransformationVariablesService{HTTPService: c.HTTPService()}
+}
+
+// CreateTransformationVariable builds a call; see transformationenvironments.CreateTransformationVariableService.
+func (c *Client) CreateTransformationVariable() *transformationenvironments.CreateTransformationVariableService {
+	return &transformationenvironments.CreateTransformationVariableService{HTTPService: c.HTTPService()}
+}
+
+// GetTransformationVariable builds a call; see transformationenvironments.GetTransformationVariableService.
+func (c *Client) GetTransformationVariable() *transformationenvironments.GetTransformationVariableService {
+	return &transformationenvironments.GetTransformationVariableService{HTTPService: c.HTTPService()}
+}
+
+// UpdateTransformationVariable builds a call; see transformationenvironments.UpdateTransformationVariableService.
+func (c *Client) UpdateTransformationVariable() *transformationenvironments.UpdateTransformationVariableService {
+	return &transformationenvironments.UpdateTransformationVariableService{HTTPService: c.HTTPService()}
+}
+
+// DeleteTransformationVariable builds a call; see transformationenvironments.DeleteTransformationVariableService.
+func (c *Client) DeleteTransformationVariable() *transformationenvironments.DeleteTransformationVariableService {
+	return &transformationenvironments.DeleteTransformationVariableService{HTTPService: c.HTTPService()}
+}
+
+// ListTransformationJobs builds a call; see transformationjobs.ListTransformationJobsService.
+func (c *Client) ListTransformationJobs() *transformationjobs.ListTransformationJobsService {
+	return &transformationjobs.ListTransformationJobsService{HTTPService: c.HTTPService()}
+}
+
+// CreateTransformationJob builds a call; see transformationjobs.CreateTransformationJobService.
+func (c *Client) CreateTransformationJob() *transformationjobs.CreateTransformationJobService {
+	return &transformationjobs.CreateTransformationJobService{HTTPService: c.HTTPService()}
+}
+
+// GetTransformationJob builds a call; see transformationjobs.GetTransformationJobService.
+func (c *Client) GetTransformationJob() *transformationjobs.GetTransformationJobService {
+	return &transformationjobs.GetTransformationJobService{HTTPService: c.HTTPService()}
+}
+
+// UpdateTransformationJob builds a call; see transformationjobs.UpdateTransformationJobService.
+func (c *Client) UpdateTransformationJob() *transformationjobs.UpdateTransformationJobService {
+	return &transformationjobs.UpdateTransformationJobService{HTTPService: c.HTTPService()}
+}
+
+// DeleteTransformationJob builds a call; see transformationjobs.DeleteTransformationJobService.
+func (c *Client) DeleteTransformationJob() *transformationjobs.DeleteTransformationJobService {
+	return &transformationjobs.DeleteTransformationJobService{HTTPService: c.HTTPService()}
+}
+
+// EnableTransformationJob builds a call; see transformationjobs.EnableTransformationJobService.
+func (c *Client) EnableTransformationJob() *transformationjobs.EnableTransformationJobService {
+	return &transformationjobs.EnableTransformationJobService{HTTPService: c.HTTPService()}
+}
+
+// DisableTransformationJob builds a call; see transformationjobs.DisableTransformationJobService.
+func (c *Client) DisableTransformationJob() *transformationjobs.DisableTransformationJobService {
+	return &transformationjobs.DisableTransformationJobService{HTTPService: c.HTTPService()}
+}
+
+// RunTransformationJobNow builds a call; see transformationjobs.RunTransformationJobNowService.
+func (c *Client) RunTransformationJobNow() *transformationjobs.RunTransformationJobNowService {
+	return &transformationjobs.RunTransformationJobNowService{HTTPService: c.HTTPService()}
+}
+
+// ListTransformationJobRuns builds a call; see transformationjobs.ListTransformationJobRunsService.
+func (c *Client) ListTransformationJobRuns() *transformationjobs.ListTransformationJobRunsService {
+	return &transformationjobs.ListTransformationJobRunsService{HTTPService: c.HTTPService()}
+}
+
+// GetTransformationRun builds a call; see transformationruns.GetTransformationRunService.
+func (c *Client) GetTransformationRun() *transformationruns.GetTransformationRunService {
+	return &transformationruns.GetTransformationRunService{HTTPService: c.HTTPService()}
+}
+
+// RerunTransformationRun builds a call; see transformationruns.RerunTransformationRunService.
+func (c *Client) RerunTransformationRun() *transformationruns.RerunTransformationRunService {
+	return &transformationruns.RerunTransformationRunService{HTTPService: c.HTTPService()}
+}
+
+// CancelTransformationRun builds a call; see transformationruns.CancelTransformationRunService.
+func (c *Client) CancelTransformationRun() *transformationruns.CancelTransformationRunService {
+	return &transformationruns.CancelTransformationRunService{HTTPService: c.HTTPService()}
+}
+
+// ListTransformationRunCommands builds a call; see transformationruns.ListTransformationRunCommandsService.
+func (c *Client) ListTransformationRunCommands() *transformationruns.ListTransformationRunCommandsService {
+	return &transformationruns.ListTransformationRunCommandsService{HTTPService: c.HTTPService()}
+}
+
+// GetTransformationRunCommandLogURL builds a call; see transformationruns.GetTransformationRunCommandLogURLService.
+func (c *Client) GetTransformationRunCommandLogURL() *transformationruns.GetTransformationRunCommandLogURLService {
+	return &transformationruns.GetTransformationRunCommandLogURLService{HTTPService: c.HTTPService()}
+}
+
+// ListTransformationRunArtifacts builds a call; see transformationruns.ListTransformationRunArtifactsService.
+func (c *Client) ListTransformationRunArtifacts() *transformationruns.ListTransformationRunArtifactsService {
+	return &transformationruns.ListTransformationRunArtifactsService{HTTPService: c.HTTPService()}
+}
+
+// GetTransformationRunArtifactURL builds a call; see transformationruns.GetTransformationRunArtifactURLService.
+func (c *Client) GetTransformationRunArtifactURL() *transformationruns.GetTransformationRunArtifactURLService {
+	return &transformationruns.GetTransformationRunArtifactURLService{HTTPService: c.HTTPService()}
+}
+
+// ListGitAccounts builds a call; see git.ListGitAccountsService.
+func (c *Client) ListGitAccounts() *git.ListGitAccountsService {
+	return &git.ListGitAccountsService{HTTPService: c.HTTPService()}
+}
+
+// CreateGitSSHKey builds a call; see git.CreateGitSSHKeyService.
+func (c *Client) CreateGitSSHKey() *git.CreateGitSSHKeyService {
+	return &git.CreateGitSSHKeyService{HTTPService: c.HTTPService()}
+}
+
+// GetGitSSHKey builds a call; see git.GetGitSSHKeyService.
+func (c *Client) GetGitSSHKey() *git.GetGitSSHKeyService {
+	return &git.GetGitSSHKeyService{HTTPService: c.HTTPService()}
 }

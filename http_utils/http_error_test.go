@@ -91,6 +91,21 @@ func TestNewResponseErrorGateway429(t *testing.T) {
 	}
 }
 
+func TestNewResponseErrorGateway429WithoutBucket(t *testing.T) {
+	t.Parallel()
+
+	h := http.Header{}
+	h.Set(headerLimit, "100")
+	h.Set(headerRemaining, "0")
+	h.Set(headerRetryAfter, "0")
+
+	const expected = `hevo: 429 RATE_LIMITED: too many requests for this team's API quota` +
+		` (limit 100 per window; retry after 1s)`
+	if got := newResponseError(http.StatusTooManyRequests, h, nil).Error(); got != expected {
+		t.Errorf("Error() = %q, want %q", got, expected)
+	}
+}
+
 func TestParseRateLimit(t *testing.T) {
 	t.Parallel()
 

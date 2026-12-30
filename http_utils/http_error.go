@@ -68,8 +68,12 @@ func (e *ResponseError) Error() string {
 	}
 
 	if e.StatusCode == http.StatusTooManyRequests && e.RateLimit != nil {
-		s += fmt.Sprintf(" (limit %d per window on %q; retry after %s)",
-			e.RateLimit.Limit, e.RateLimit.Bucket, e.RateLimit.RetryAfter)
+		bucket := ""
+		if e.RateLimit.Bucket != "" {
+			bucket = fmt.Sprintf(" on %q", e.RateLimit.Bucket)
+		}
+
+		s += fmt.Sprintf(" (limit %d per window%s; retry after %s)", e.RateLimit.Limit, bucket, e.RateLimit.RetryAfter)
 	}
 
 	return s

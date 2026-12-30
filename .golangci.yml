@@ -110,7 +110,7 @@ linters:
       # One file per operation repeats the builder shape by design; sharing it would hide each
       # operation's fields behind indirection.
       - linters: [dupl]
-        path: ^(pipelines|pipeline_objects|jobs|destinations|metadata)/
+        path: ^(pipelines|pipeline_objects|jobs|destinations|metadata|transformation_projects|transformation_environments|transformation_jobs|transformation_runs|git)/
       # Tests spell out the JSON they expect; a constant per key would hide it.
       - linters: [goconst]
         path: _test\.go$

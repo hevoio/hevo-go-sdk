@@ -18,6 +18,9 @@ const (
 	// maxRateLimitWait caps the wait a 429 asks for. A longer one is returned as the 429 rather
 	// than slept through.
 	maxRateLimitWait = time.Minute
+	// minRateLimitWait floors the wait a 429 asks for: in the last second of its window the gateway
+	// sends Retry-After: 0, and a retry at once lands in the same window.
+	minRateLimitWait = time.Second
 )
 
 // Request is one call to the API, with its retry policy:
@@ -179,20 +182,21 @@ func (req *Request) debugRequest(httpReq *http.Request) {
 }
 
 // rateLimitWait reads how long to wait from Retry-After (seconds or an HTTP date), else from
-// X-RateLimit-Reset (seconds until the gateway's window resets).
+// X-RateLimit-Reset (seconds until the gateway's window resets), and waits at least
+// minRateLimitWait.
 func rateLimitWait(h http.Header) (time.Duration, bool) {
 	if v := h.Get(headerRetryAfter); v != "" {
 		if secs, err := strconv.Atoi(v); err == nil && secs >= 0 {
-			return time.Duration(secs) * time.Second, true
+			return max(time.Duration(secs)*time.Second, minRateLimitWait), true
 		}
 
 		if at, err := http.ParseTime(v); err == nil {
-			return max(time.Until(at), 0), true
+			return max(time.Until(at), minRateLimitWait), true
 		}
 	}
 
 	if secs, err := strconv.Atoi(h.Get(headerReset)); err == nil && secs >= 0 {
-		return time.Duration(secs) * time.Second, true
+		return max(time.Duration(secs)*time.Second, minRateLimitWait), true
 	}
 
 	return 0, false
